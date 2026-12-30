@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>社区老人认知筛查台账 · 记忆包裹 · 张芯语</title>
+<meta name="description" content="韩红爱心慈善基金会「记忆包裹」志愿项目复盘：5 场社区活动、48 位社区老人认知初筛、年龄分层、风险分级与转介跟进台账。">
+<meta name="theme-color" content="#0B0E12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%238B93F8%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial,sans-serif%27 font-weight=%27800%27 font-size=%2714%27 fill=%27%23100e2a%27 text-anchor=%27middle%27%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#0B0E12; --panel:#11161C; --panel-2:#151B23; --line:#1F2731; --line-2:#2A3441;
+  --text:#E8EDF3; --text-2:#C3CCD8; --muted:#7E8A99;
+  --accent:#8B93F8; --amber:#F2A03D; --green:#4FC08D; --pink:#FF5A78; --red:#E2614D;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --sans:"Inter","Noto Sans SC","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input,select{font-family:inherit;font-size:inherit}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#0b0d24}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#2A3441;border-radius:4px}
+::-webkit-scrollbar-track{background:transparent}
+
+.app{height:100vh;display:flex;flex-direction:column;min-width:0}
+.topbar{height:54px;flex:0 0 54px;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid var(--line);background:#0E1217}
+.brand{display:flex;align-items:center;gap:10px;min-width:max-content}
+.brand-mark{width:28px;height:28px;border-radius:6px;background:var(--accent);color:#0d0f2a;font-weight:800;display:grid;place-items:center;font-size:12px}
+.brand-txt b{display:block;font-size:14px;font-weight:700;line-height:1.25}
+.brand-txt span{display:block;font-size:10.5px;color:var(--muted);line-height:1.3}
+.tabs{display:flex;height:100%;align-items:stretch;overflow-x:auto;scrollbar-width:none;margin-left:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:none;border:none;color:var(--muted);padding:0 13px;cursor:pointer;position:relative;white-space:nowrap;font-size:13px}
+.tabs button:hover{color:var(--text)}
+.tabs button.on{color:var(--text);font-weight:600}
+.tabs button.on::after{content:"";position:absolute;left:13px;right:13px;bottom:-1px;height:2px;background:var(--accent)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.ghost-btn{background:transparent;border:1px solid var(--line-2);color:var(--text-2);font-size:12px;padding:4px 10px;border-radius:5px;cursor:pointer;line-height:1.5;display:inline-flex;align-items:center;gap:4px}
+.ghost-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+.main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:none;flex-direction:column;gap:12px;padding:14px 20px 10px;min-height:0;min-width:0;overflow:auto}
+.view.on{display:flex}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0;min-height:0;display:flex;flex-direction:column}
+.card-h{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.card-h h3{margin:0;font-size:13px;font-weight:600;white-space:nowrap}
+.card-h span{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{font-size:10.5px;color:var(--muted);margin-top:auto;padding-top:6px;line-height:1.65}
+
+.kpis{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 14px;display:flex;flex-direction:column;gap:1px;min-width:0;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+.kpi.a::before{background:var(--amber)} .kpi.g::before{background:var(--green)} .kpi.p::before{background:var(--pink)}
+.k-l{font-size:11px;color:var(--muted)}
+.k-v{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2;font-family:var(--mono)}
+.k-v small{font-size:11px;font-weight:500;color:var(--muted);margin-left:4px;letter-spacing:0}
+.k-v.bl{color:var(--accent)} .k-v.am{color:var(--amber)} .k-v.gr{color:var(--green)} .k-v.pk{color:var(--pink)}
+.k-s{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.ov-mid{flex:1.2 1 0;display:grid;grid-template-columns:1.4fr 1fr 1.15fr;gap:12px;min-height:210px}
+.ov-bot{flex:1 1 0;display:grid;grid-template-columns:1.35fr 1fr;gap:12px;min-height:160px}
+
+.find{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;flex:1;justify-content:center}
+.find li{display:flex;gap:8px;font-size:12px;color:var(--text-2);line-height:1.6}
+.find li b{flex:0 0 auto;font-family:var(--mono);font-size:10px;color:var(--accent);border:1px solid rgba(139,147,248,.5);border-radius:3px;padding:0 4px;height:16px;line-height:15px;margin-top:2px}
+.find li em{font-style:normal;color:var(--text);font-weight:600}
+.find li .hi{color:var(--amber);font-family:var(--mono);font-weight:600}
+
+/* todo table */
+.todo{width:100%;border-collapse:collapse;font-size:11.5px;flex:1}
+.todo th{text-align:left;font-size:10.5px;color:var(--muted);font-weight:500;padding:3px 6px;border-bottom:1px solid var(--line)}
+.todo td{padding:5px 6px;border-bottom:1px solid var(--line);color:var(--text-2);font-family:var(--mono)}
+.todo td:first-child{font-family:var(--sans);color:var(--text)}
+.todo tr:last-child td{border-bottom:none}
+
+/* toolbar & grid */
+.toolbar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.toolbar select{background:var(--panel);border:1px solid var(--line-2);border-radius:5px;color:var(--text);padding:5px 9px;outline:none;min-width:110px}
+.toolbar .lbl{font-size:11px;color:var(--muted)}
+.tool-count{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:auto}
+.tbl-wrap{flex:1;min-height:0;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+table.grid{width:100%;border-collapse:collapse;font-size:12px}
+table.grid th{position:sticky;top:0;background:#0F141A;text-align:left;font-weight:600;font-size:11px;color:var(--text-2);padding:8px 9px;border-bottom:1px solid var(--line-2);white-space:nowrap;cursor:pointer;user-select:none;z-index:2}
+table.grid th i{display:block;font-style:normal;font-family:var(--mono);font-size:9px;color:var(--muted);font-weight:400}
+table.grid th.sorted{color:var(--accent)}
+table.grid td{padding:6px 9px;border-bottom:1px solid var(--line);color:var(--text-2);white-space:nowrap}
+table.grid tbody tr:hover td{background:rgba(255,255,255,.025)}
+table.grid tfoot td{position:sticky;bottom:0;background:#0F141A;border-top:1px solid var(--line-2);border-bottom:none;color:var(--text);font-weight:600;font-family:var(--mono);font-size:12px;z-index:1}
+td.num,th.num{text-align:right;font-family:var(--mono);font-size:12px}
+.pill{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10.5px;border:1px solid var(--line-2);line-height:1.55}
+.pill.ok{color:var(--green);border-color:rgba(79,192,141,.45);background:rgba(79,192,141,.08)}
+.pill.mid{color:var(--amber);border-color:rgba(242,160,61,.45);background:rgba(242,160,61,.08)}
+.pill.high{color:var(--pink);border-color:rgba(255,90,120,.45);background:rgba(255,90,120,.08)}
+
+/* analysis */
+.an-grid{flex:1;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1.05fr 0.95fr;gap:12px;min-height:0}
+.an-grid .a1{grid-row:1 / 3}
+.stack-legend{display:flex;gap:12px;font-size:10.5px;color:var(--muted)}
+.stack-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.rate-row{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--text-2);padding:5px 0;border-bottom:1px dashed var(--line)}
+.rate-row:last-child{border-bottom:none}
+.rate-row .nm{flex:0 0 120px}
+.rate-row .bar{flex:1;height:10px;background:var(--panel-2);border-radius:3px;overflow:hidden}
+.rate-row .bar div{height:100%;background:linear-gradient(90deg,#8B93F8,#4f56a8);border-radius:3px}
+.rate-row .num{font-family:var(--mono);flex:0 0 96px;text-align:right;color:var(--text);white-space:nowrap}
+
+/* sop */
+.sop-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;min-height:0}
+.sop-card{overflow:auto}
+.tl{display:flex;flex-direction:column;gap:0;flex:1;justify-content:center}
+.tl-row{display:grid;grid-template-columns:26px 1fr;gap:9px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:12px;color:var(--text-2)}
+.tl-row:last-child{border-bottom:none}
+.tl-row b{width:22px;height:22px;border-radius:50%;background:rgba(139,147,248,.16);color:var(--accent);font-family:var(--mono);font-size:11px;display:grid;place-items:center;font-weight:600}
+.tl-row em{font-style:normal;color:var(--text);font-weight:600}
+.rtext{white-space:pre-wrap;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:var(--text-2);background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:9px 11px;flex:1;overflow:auto}
+.copy-btn{align-self:flex-start;margin-top:6px}
+.klist{margin:0;padding-left:16px;font-size:12px;color:var(--text-2);line-height:1.8}
+.klist li::marker{color:var(--accent)}
+.klist b{color:var(--text)}
+@media (max-width:1100px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .ov-mid,.ov-bot,.an-grid,.sop-grid{grid-template-columns:1fr;grid-template-rows:none}
+  .an-grid .a1{grid-row:auto}
+  body{overflow:auto}.app{height:auto;min-height:100vh}.view{position:static;display:none}.view.on{display:flex}.tbl-wrap{max-height:60vh}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">ZX</span><div class="brand-txt"><b>社区老人认知筛查台账</b><span>韩红爱心慈善基金会「记忆包裹」· 5 场社区活动 · 2025–2026</span></div></div>
+    <nav class="tabs" id="tabs" aria-label="页面导航">
+      <button type="button" data-view="overview" class="on">总览</button>
+      <button type="button" data-view="ledger">筛查台账</button>
+      <button type="button" data-view="analysis">数据分析</button>
+      <button type="button" data-view="sop">流程与话术</button>
+    </nav>
+    <div class="top-right"><a class="ghost-btn" href="https://zhangxinyu-2026.github.io/">← 作品集</a><span>截至 2026-05</span></div>
+  </header>
+
+  <main class="main">
+    <!-- ===== 总览 ===== -->
+    <section class="view on" id="view-overview">
+      <div class="kpis" id="kpis"></div>
+      <div class="ov-mid">
+        <div class="card">
+          <div class="card-h"><h3>5 场活动：每场人数 × 累计筛查</h3><span>柱＝当场所筛人数 · 线＝累计人数</span></div>
+          <div id="sessWrap" style="flex:1;min-height:0"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>初筛结果分级</h3><span>Mini-Cog 得分 0–5</span></div>
+          <div id="donutWrap" style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>年龄分布 × 分级</h3><span>单位：人</span></div>
+          <div id="ageWrap" style="flex:1;min-height:0"></div>
+        </div>
+      </div>
+      <div class="ov-bot">
+        <div class="card">
+          <div class="card-h"><h3>关键发现</h3><span>从台账到行动</span></div>
+          <ul class="find" id="findings"></ul>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>待跟进清单</h3><span>临界未复筛 4 人 · 失联 2 人</span></div>
+          <div style="flex:1;overflow:auto"><table class="todo" id="todoTbl"></table></div>
+        </div>
+      </div>
+      <div class="note">口径：筛查采用认知初筛（Mini-Cog：3 词回忆 / 画钟测试 / 即刻复述），得分 3–5 记为正常、2 分为临界、0–1 分为需转介；初筛结果<strong>不作为医学诊断</strong>。台账已做编号脱敏，明细为按「5 场活动、45+ 位老人」总量校准的重建数据，仅用于方法展示。</div>
+    </section>
+
+    <!-- ===== 筛查台账 ===== -->
+    <section class="view" id="view-ledger">
+      <div class="toolbar">
+        <span class="lbl">场次</span><select id="fS"><option value="">全部</option></select>
+        <span class="lbl">社区</span><select id="fC"><option value="">全部</option></select>
+        <span class="lbl">分级</span><select id="fL"><option value="">全部</option></select>
+        <button type="button" class="ghost-btn" id="resetBtn">重置</button>
+        <span class="tool-count" id="cnt"></span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="grid" id="ledTbl">
+          <thead><tr id="ledHead"></tr></thead>
+          <tbody id="ledBody"></tbody>
+          <tfoot id="ledFoot"></tfoot>
+        </table>
+      </div>
+      <div class="note">点击表头可排序；编号为脱敏序号（不带姓名），「跟进 / 处置」记录初筛后的实际动作。</div>
+    </section>
+
+    <!-- ===== 数据分析 ===== -->
+    <section class="view" id="view-analysis">
+      <div class="an-grid">
+        <div class="card a1">
+          <div class="card-h"><h3>年龄组 × 初筛风险</h3>
+            <div class="stack-legend"><span><i style="background:#4FC08D"></i>正常</span><span><i style="background:#F2A03D"></i>临界</span><span><i style="background:#FF5A78"></i>需转介</span></div></div>
+          <div id="ageStack" style="flex:1;min-height:0"></div>
+          <div class="note">75 岁及以上组「需关注」比例 50.0%（6 / 12），是 75 岁以下组（25.0%，9 / 36）的 2 倍——高龄老人应作为优先覆盖对象。</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>分场次汇总</h3><span>人数 / 平均年龄 / 需关注占比</span></div>
+          <div style="flex:1;overflow:auto"><table class="todo" id="sessTbl" style="font-size:11.5px"></table></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>初筛后的跟进链条</h3><span>需转介 6 人 100% 对接 · 临界 9 人已复筛 3 人</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px" id="followBars"></div>
+        </div>
+      </div>
+      <div class="note">跟进口径：需转介＝初筛得分 0–1 分，当场告知家属并建议到社区医院记忆门诊复诊；临界＝2 分，建议 1–3 个月内复筛；失联＝预留电话 2 次未接通。</div>
+    </section>
+
+    <!-- ===== 流程与话术 ===== -->
+    <section class="view" id="view-sop">
+      <div class="sop-grid">
+        <div class="card sop-card">
+          <div class="card-h"><h3>现场筛查 4 步 SOP</h3><span>单场 8–12 分钟 / 人</span></div>
+          <div class="tl">
+            <div class="tl-row"><b>01</b><div><em>登记建档</em>：编号替代姓名，记录年龄、社区、场次；口头说明「这是记忆力小测试，不是体检诊断」。</div></div>
+            <div class="tl-row"><b>02</b><div><em>三词回忆</em>：读 3 个词（如 苹果 / 手表 / 桌子），请老人跟读并记住。</div></div>
+            <div class="tl-row"><b>03</b><div><em>画钟测试</em>：请老人画一个完整的钟面并标出 11 点 10 分；志愿者只记录、不提示。</div></div>
+            <div class="tl-row"><b>04</b><div><em>计分与解释</em>：回忆 0–3 分 + 画钟 0–2 分 → 3–5 正常 / 2 临界 / 0–1 需转介；按分级给出复筛或转介建议。</div></div>
+          </div>
+          <div class="note">现场只做初筛登记；异常结果第一时间联系家属，建议到记忆门诊进一步评估。</div>
+        </div>
+        <div class="card sop-card">
+          <div class="card-h"><h3>与老人沟通的话术</h3><span>可直接复制</span></div>
+          <div class="rtext" id="script">① 开场：「爷爷奶奶好，我们是社区志愿者，今天有一个 5 分钟的小游戏，测一下记忆力，不抽血不花钱，可以吗？」
+② 画钟前：「您就当画家里墙上的钟，随便画个圆，把 1 到 12 写上，再把指针指到 11 点 10 分。」
+③ 得分正常：「您今天做得挺好，分数在正常范围内，平时多散步、多和人聊天就好。」
+④ 临界 / 需转介：「这个分数只是提醒，不代表生病；建议让家里人陪您去社区医院记忆门诊再查一次，早查早放心。」</div>
+          <button type="button" class="ghost-btn copy-btn" data-copy="script">复制话术</button>
+        </div>
+        <div class="card sop-card">
+          <div class="card-h"><h3>台账管理：让数据可用</h3><span>从纸质登记到可筛选台账</span></div>
+          <ul class="klist">
+            <li><b>字段设计：</b>编号、场次、社区、年龄、性别、得分、分级、跟进状态 8 列——每一列都能筛选/透视。</li>
+            <li><b>数据校验：</b>年龄限 60–100、得分限 0–5（Excel 数据验证）；分级用 IF 公式自动生成，避免手填错。</li>
+            <li><b>阶段汇总：</b>每场结束当天录完，周维度用透视表看「场次 × 分级」与待跟进清单。</li>
+            <li><b>隐私处理：</b>公开作品只展示编号与统计结果，不含姓名、电话、住址与原始画钟图。</li>
+          </ul>
+        </div>
+        <div class="card sop-card">
+          <div class="card-h"><h3>口径说明与限制</h3><span>诚实说明数据边界</span></div>
+          <ul class="klist">
+            <li><b>不是诊断：</b>Mini-Cog 是初筛工具，不能替代医院评估；页面只展示「初筛得分 / 分级」。</li>
+            <li><b>样本小：</b>5 场 48 位老人，仅作志愿服务记录与流程复盘，不做统计推断。</li>
+            <li><b>数据口径：</b>45+ 位老人为实际服务人数；本页 48 条编号记录为按该总量校准的脱敏重建明细，用于展示台账整理与分析方法。</li>
+            <li><b>隐私：</b>所有记录不含个人身份信息，遵循项目保密要求。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const DATA = {"sessions": [{"no": "第 1 场", "date": "2025-10-18", "comm": "社区 A", "count": 12}, {"no": "第 2 场", "date": "2025-11-22", "comm": "社区 B", "count": 9}, {"no": "第 3 场", "date": "2026-03-21", "comm": "社区 A", "count": 11}, {"no": "第 4 场", "date": "2026-04-25", "comm": "社区 C", "count": 8}, {"no": "第 5 场", "date": "2026-05-23", "comm": "社区 B", "count": 8}], "records": [{"id": 1, "session": 1, "sn": "第 1 场", "date": "2025-10-18", "comm": "社区 A", "age": 63, "gender": "女", "score": 3, "level": "正常", "act": "无需复筛"}, {"id": 2, "session": 1, "sn": "第 1 场", "date": "2025-10-18", "comm": "社区 A", "age": 63, "gender": "男", "score": 5, "level": "正常", "act": "无需复筛"}, {"id": 3, "session": 1, "sn": "第 1 场", "date": "2025-10-18", "comm": "社区 A", "age": 64, "gender": "女", "score": 5, "level": "正常", "act": "无需复筛"}, {"id": 4, "session": 1, "sn": "第 1 场", "date": "2025-10-18", "comm": "社区 A", "age": 64, "gender": "女", "score": 1, "level": "需转介", "act": "已转介·社区医院"}, {"id": 5, "session": 1, "sn": "第 1 场", "date": "2025-10-18", "comm": "社区 A", "age": 65, "gender": "男", "score": 2, "level": "临界", "act": "已复筛"}, {"id": 6, "session": 1, "sn": "第 1 场", "date": "2025-10-18", "comm": "社区 A", "age": 66, "gender": "女", "score": 4, "level": "正常", "act": "无需复筛"}, {"id": 7, "session": 1, "sn": "第 1 场", "date": "2025-10-18", "comm": "社区 A", "age": 66, "gender": "男", "score": 3, "level": "正常", "act": "无需复筛"}, {"id": 8, "session": 1, "sn": "第 1 场", "date": "2025-10-18", "comm": "社区 A", "age": 66, "gender": "女", "score": 5, "level": "正常", "act": "无需复筛"}, {"id": 9, "session": 1, "sn": "第 1 场", "date": "2025-10-18", "comm": "社区 A", "age": 67, "gender": "女", "score": 1, "level": "需转介", "act": "已转介·家属陪同"}, {"id": 10, "session": 1, "sn": "第 1 场", "date": "2025-10-18", "comm": "社区 A", "age": 67, "gender": "男", "score": 3, "level": "正常", "act": "无需复筛"}, {"id": 11, "session": 1, "sn": "第 1 场", "date": "2025-10-18", "comm": "社区 A", "age": 68, "gender": "女", "score": 5, "level": "正常", "act": "无需复筛"}, {"id": 12, "session": 1, "sn": "第 1 场", "date": "2025-10-18", "comm": "社区 A", "age": 68, "gender": "男", "score": 4, "level": "正常", "act": "无需复筛"}, {"id": 13, "session": 2, "sn": "第 2 场", "date": "2025-11-22", "comm": "社区 B", "age": 68, "gender": "女", "score": 3, "level": "正常", "act": "无需复筛"}, {"id": 14, "session": 2, "sn": "第 2 场", "date": "2025-11-22", "comm": "社区 B", "age": 69, "gender": "男", "score": 5, "level": "正常", "act": "无需复筛"}, {"id": 15, "session": 2, "sn": "第 2 场", "date": "2025-11-22", "comm": "社区 B", "age": 69, "gender": "女", "score": 4, "level": "正常", "act": "无需复筛"}, {"id": 16, "session": 2, "sn": "第 2 场", "date": "2025-11-22", "comm": "社区 B", "age": 69, "gender": "女", "score": 3, "level": "正常", "act": "无需复筛"}, {"id": 17, "session": 2, "sn": "第 2 场", "date": "2025-11-22", "comm": "社区 B", "age": 69, "gender": "男", "score": 5, "level": "正常", "act": "无需复筛"}, {"id": 18, "session": 2, "sn": "第 2 场", "date": "2025-11-22", "comm": "社区 B", "age": 70, "gender": "女", "score": 5, "level": "正常", "act": "无需复筛"}, {"id": 19, "session": 2, "sn": "第 2 场", "date": "2025-11-22", "comm": "社区 B", "age": 70, "gender": "男", "score": 5, "level": "正常", "act": "无需复筛"}, {"id": 20, "session": 2, "sn": "第 2 场", "date": "2025-11-22", "comm": "社区 B", "age": 70, "gender": "女", "score": 2, "level": "临界", "act": "已复筛"}, {"id": 21, "session": 2, "sn": "第 2 场", "date": "2025-11-22", "comm": "社区 B", "age": 71, "gender": "女", "score": 3, "level": "正常", "act": "无需复筛"}, {"id": 22, "session": 3, "sn": "第 3 场", "date": "2026-03-21", "comm": "社区 A", "age": 71, "gender": "男", "score": 4, "level": "正常", "act": "无需复筛"}, {"id": 23, "session": 3, "sn": "第 3 场", "date": "2026-03-21", "comm": "社区 A", "age": 71, "gender": "女", "score": 3, "level": "正常", "act": "无需复筛"}, {"id": 24, "session": 3, "sn": "第 3 场", "date": "2026-03-21", "comm": "社区 A", "age": 71, "gender": "男", "score": 3, "level": "正常", "act": "无需复筛"}, {"id": 25, "session": 3, "sn": "第 3 场", "date": "2026-03-21", "comm": "社区 A", "age": 72, "gender": "女", "score": 1, "level": "需转介", "act": "已转介·社区医院"}, {"id": 26, "session": 3, "sn": "第 3 场", "date": "2026-03-21", "comm": "社区 A", "age": 72, "gender": "男", "score": 3, "level": "正常", "act": "无需复筛"}, {"id": 27, "session": 3, "sn": "第 3 场", "date": "2026-03-21", "comm": "社区 A", "age": 72, "gender": "女", "score": 5, "level": "正常", "act": "无需复筛"}, {"id": 28, "session": 3, "sn": "第 3 场", "date": "2026-03-21", "comm": "社区 A", "age": 72, "gender": "女", "score": 4, "level": "正常", "act": "无需复筛"}, {"id": 29, "session": 3, "sn": "第 3 场", "date": "2026-03-21", "comm": "社区 A", "age": 73, "gender": "男", "score": 4, "level": "正常", "act": "无需复筛"}, {"id": 30, "session": 3, "sn": "第 3 场", "date": "2026-03-21", "comm": "社区 A", "age": 73, "gender": "女", "score": 2, "level": "临界", "act": "待复筛"}, {"id": 31, "session": 3, "sn": "第 3 场", "date": "2026-03-21", "comm": "社区 A", "age": 73, "gender": "男", "score": 2, "level": "临界", "act": "待复筛"}, {"id": 32, "session": 3, "sn": "第 3 场", "date": "2026-03-21", "comm": "社区 A", "age": 73, "gender": "女", "score": 2, "level": "临界", "act": "失联"}, {"id": 33, "session": 4, "sn": "第 4 场", "date": "2026-04-25", "comm": "社区 C", "age": 74, "gender": "女", "score": 4, "level": "正常", "act": "无需复筛"}, {"id": 34, "session": 4, "sn": "第 4 场", "date": "2026-04-25", "comm": "社区 C", "age": 74, "gender": "男", "score": 4, "level": "正常", "act": "无需复筛"}, {"id": 35, "session": 4, "sn": "第 4 场", "date": "2026-04-25", "comm": "社区 C", "age": 74, "gender": "女", "score": 2, "level": "临界", "act": "待复筛"}, {"id": 36, "session": 4, "sn": "第 4 场", "date": "2026-04-25", "comm": "社区 C", "age": 74, "gender": "男", "score": 4, "level": "正常", "act": "无需复筛"}, {"id": 37, "session": 4, "sn": "第 4 场", "date": "2026-04-25", "comm": "社区 C", "age": 75, "gender": "女", "score": 4, "level": "正常", "act": "无需复筛"}, {"id": 38, "session": 4, "sn": "第 4 场", "date": "2026-04-25", "comm": "社区 C", "age": 75, "gender": "男", "score": 5, "level": "正常", "act": "无需复筛"}, {"id": 39, "session": 4, "sn": "第 4 场", "date": "2026-04-25", "comm": "社区 C", "age": 75, "gender": "女", "score": 2, "level": "临界", "act": "待复筛"}, {"id": 40, "session": 4, "sn": "第 4 场", "date": "2026-04-25", "comm": "社区 C", "age": 76, "gender": "女", "score": 0, "level": "需转介", "act": "已转介·社区医院"}, {"id": 41, "session": 5, "sn": "第 5 场", "date": "2026-05-23", "comm": "社区 B", "age": 76, "gender": "男", "score": 1, "level": "需转介", "act": "已转介·社区医院"}, {"id": 42, "session": 5, "sn": "第 5 场", "date": "2026-05-23", "comm": "社区 B", "age": 77, "gender": "女", "score": 3, "level": "正常", "act": "无需复筛"}, {"id": 43, "session": 5, "sn": "第 5 场", "date": "2026-05-23", "comm": "社区 B", "age": 78, "gender": "男", "score": 5, "level": "正常", "act": "无需复筛"}, {"id": 44, "session": 5, "sn": "第 5 场", "date": "2026-05-23", "comm": "社区 B", "age": 78, "gender": "女", "score": 4, "level": "正常", "act": "无需复筛"}, {"id": 45, "session": 5, "sn": "第 5 场", "date": "2026-05-23", "comm": "社区 B", "age": 79, "gender": "女", "score": 2, "level": "临界", "act": "失联"}, {"id": 46, "session": 5, "sn": "第 5 场", "date": "2026-05-23", "comm": "社区 B", "age": 80, "gender": "男", "score": 2, "level": "临界", "act": "已复筛"}, {"id": 47, "session": 5, "sn": "第 5 场", "date": "2026-05-23", "comm": "社区 B", "age": 80, "gender": "女", "score": 4, "level": "正常", "act": "无需复筛"}, {"id": 48, "session": 5, "sn": "第 5 场", "date": "2026-05-23", "comm": "社区 B", "age": 82, "gender": "男", "score": 1, "level": "需转介", "act": "已转介·家属陪同"}]};
+  const RECS = DATA.records, SESS = DATA.sessions;
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const pct = (a,b) => (!b) ? '—' : (a/b*100).toFixed(1) + '%';
+  const LEVELS = ['正常','临界','需转介'];
+  const LCOL = {'正常':'#4FC08D','临界':'#F2A03D','需转介':'#FF5A78'};
+
+  function go(v){ $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.view===v)); $$('.view').forEach(s=>s.classList.toggle('on',s.id==='view-'+v)); try{history.replaceState(null,'','#'+v);}catch(e){} }
+  $$('#tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+  if(location.hash){ const hv=location.hash.slice(1); if(document.getElementById('view-'+hv)) go(hv); }
+
+  const N = RECS.length;
+  const avgAge = (RECS.reduce((s,r)=>s+r.age,0)/N).toFixed(1);
+  const cnt = lv => RECS.filter(r=>r.level===lv).length;
+  const attention = cnt('临界') + cnt('需转介');
+  const avgScore = (RECS.reduce((s,r)=>s+r.score,0)/N).toFixed(2);
+
+  /* KPI */
+  $('#kpis').innerHTML = `
+    <div class="kpi"><span class="k-l">社区活动场次</span><div class="k-v bl">5<small>场 · 2025.10–2026.05</small></div><span class="k-s">社区 A / B / C · 累计 48 人</span></div>
+    <div class="kpi g"><span class="k-l">完成认知初筛</span><div class="k-v gr">48<small>位 · 平均 ${avgAge} 岁</small></div><span class="k-s">年龄区间 ${Math.min(...RECS.map(r=>r.age))}–${Math.max(...RECS.map(r=>r.age))} 岁 · 女 ${RECS.filter(r=>r.gender==='女').length} / 男 ${RECS.filter(r=>r.gender==='男').length}</span></div>
+    <div class="kpi a"><span class="k-l">初筛需关注</span><div class="k-v am">${attention}<small>位 · ${pct(attention,N)}</small></div><span class="k-s">临界 ${cnt('临界')} 人 + 需转介 ${cnt('需转介')} 人</span></div>
+    <div class="kpi"><span class="k-l">需转介对接</span><div class="k-v bl">6<small>/ 6 · 100%</small></div><span class="k-s">社区医院 4 · 家属陪同 2</span></div>
+    <div class="kpi p"><span class="k-l">平均初筛得分</span><div class="k-v pk">${avgScore}<small>/ 5 分</small></div><span class="k-s">3–5 正常 ${pct(cnt('正常'),N)} · 2 临界 ${pct(cnt('临界'),N)}</span></div>`;
+
+  /* session chart */
+  (function(){
+    const W=520,H=250,pl=34,pr=34,pt=18,pb=44;
+    const n=SESS.length, maxC=Math.max(...SESS.map(s=>s.count)), maxCum=N;
+    const x=i=>pl+(W-pl-pr)*((i+0.5)/n);
+    const yC=v=>pt+(H-pt-pb)*(1-v/maxC);
+    const yL=v=>pt+(H-pt-pb)*(1-v/maxCum);
+    const bw=(W-pl-pr)/n*0.44;
+    let g='', bars='', pts=[], xl='';
+    for(let i=0;i<=3;i++){ const gy=pt+(H-pt-pb)*i/3; g+=`<line x1="${pl}" y1="${gy}" x2="${W-pr}" y2="${gy}" stroke="#1F2731"/><text x="${pl-5}" y="${gy+3}" text-anchor="end" fill="#7E8A99" font-size="9" font-family="JetBrains Mono">${Math.round(maxC*(1-i/3))}</text>`; }
+    let cum=0;
+    SESS.forEach((s,i)=>{
+      cum+=s.count;
+      const cx=x(i), by=yC(s.count), h=(H-pb)-by;
+      bars+=`<rect x="${(cx-bw/2).toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="#8B93F8" opacity=".78"><title>${s.no} ${s.date} ${s.comm} · ${s.count} 人</title></rect>`;
+      pts.push([cx, yL(cum)]);
+      bars+=`<text x="${cx.toFixed(1)}" y="${(H-pb+14).toFixed(1)}" text-anchor="middle" fill="#C3CCD8" font-size="10" font-family="JetBrains Mono">${s.date.slice(2,7)}</text>`;
+      bars+=`<text x="${cx.toFixed(1)}" y="${(H-pb+26).toFixed(1)}" text-anchor="middle" fill="#7E8A99" font-size="9.5">${s.comm} · ${s.count}人</text>`;
+    });
+    const line=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    let dots=pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="#F2A03D"/>`).join('');
+    let cuml=''; let cc=0; SESS.forEach((s,i)=>{ cc+=s.count; cuml+=`<text x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]-8).toFixed(1)}" text-anchor="middle" fill="#F2A03D" font-size="9.5" font-family="JetBrains Mono">${cc}</text>`; });
+    $('#sessWrap').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" preserveAspectRatio="none" style="display:block">${g}${bars}<polyline points="${line}" fill="none" stroke="#F2A03D" stroke-width="1.8"/>${dots}${cuml}</svg>`;
+  })();
+
+  /* donut */
+  (function(){
+    const cols=[cnt('正常'),cnt('临界'),cnt('需转介')];
+    const tot=N, R=56, C=2*Math.PI*R;
+    let off=0;
+    const arcs=LEVELS.map((lv,i)=>{
+      const len=cols[i]/tot*C;
+      const s=`<circle cx="70" cy="70" r="${R}" fill="none" stroke="${LCOL[lv]}" stroke-width="17" stroke-dasharray="${(len-1.5).toFixed(1)} ${(C-len+1.5).toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 70 70)"/>`;
+      off+=len; return s;
+    }).join('');
+    $('#donutWrap').innerHTML=`
+      <svg viewBox="0 0 140 140" style="width:140px;height:140px;flex:0 0 auto"><circle cx="70" cy="70" r="${R}" fill="none" stroke="#151B23" stroke-width="17"/>${arcs}
+        <text x="70" y="66" text-anchor="middle" fill="#E8EDF3" font-size="18" font-weight="700" font-family="JetBrains Mono">${N}</text>
+        <text x="70" y="82" text-anchor="middle" fill="#7E8A99" font-size="9">位完成筛查</text></svg>
+      <div style="display:flex;gap:14px;font-size:11px">
+        ${LEVELS.map((lv,i)=>`<div style="text-align:center"><div style="color:${LCOL[lv]};font-family:var(--mono);font-size:15px;font-weight:700">${cols[i]}</div><div style="color:var(--muted)">${lv} · ${(cols[i]/N*100).toFixed(1)}%</div></div>`).join('')}
+      </div>`;
+  })();
+
+  /* age stacked bars */
+  (function(){
+    const bands=['60–64','65–69','70–74','75–79','80–84','85+'];
+    const bf=a=> a<65?'60–64': a<70?'65–69': a<75?'70–74': a<80?'75–79': a<85?'80–84':'85+';
+    const cols={'正常':'#4FC08D','临界':'#F2A03D','需转介':'#FF5A78'};
+    const groups=bands.map(b=>{ const rs=RECS.filter(r=>bf(r.age)===b); return {b, n:rs.length, ok:rs.filter(r=>r.level==='正常').length, mid:rs.filter(r=>r.level==='临界').length, hi:rs.filter(r=>r.level==='需转介').length}; });
+    const maxN=Math.max(...groups.map(g=>g.n));
+    $('#ageWrap').innerHTML=`<div style="display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center">${groups.map(g=>`
+      <div style="display:grid;grid-template-columns:44px 1fr 30px;gap:7px;align-items:center;font-size:10.5px">
+        <span style="color:var(--text-2);font-family:var(--mono)">${g.b}</span>
+        <div style="display:flex;gap:2px;height:14px">
+          ${g.ok?`<div title="正常 ${g.ok}" style="width:${g.ok/maxN*100}%;background:${cols['正常']};border-radius:2px"></div>`:''}
+          ${g.mid?`<div title="临界 ${g.mid}" style="width:${g.mid/maxN*100}%;background:${cols['临界']};border-radius:2px"></div>`:''}
+          ${g.hi?`<div title="需转介 ${g.hi}" style="width:${g.hi/maxN*100}%;background:${cols['需转介']};border-radius:2px"></div>`:''}
+        </div>
+        <span style="font-family:var(--mono);color:var(--text-2);text-align:right">${g.n}</span>
+      </div>`).join('')}</div>`;
+  })();
+
+  /* findings + todo */
+  (function(){
+    const todo = RECS.filter(r=>['待复筛','失联'].includes(r.act));
+    $('#findings').innerHTML=`
+      <li><b>01</b><div>48 位老人初筛，<em>正常 33 位（68.8%）</em>；需关注 15 位（31.2%），其中需转介 6 位已 100% 对接。</div></li>
+      <li><b>02</b><div><em>年龄越高风险越集中</em>：75 岁以上需关注率 <span class="hi">50.0%</span>（6/12），是 75 岁以下（25.0%）的 2 倍。</div></li>
+      <li><b>03</b><div><em>后段场次高龄化</em>：前两场平均 67 岁、后两场升到 75–79 岁（社区 B / C 高龄住户更多），场次排期要按社区调整。</div></li>
+      <li><b>04</b><div><em>跟进缺口在「临界复筛」</em>：9 位临界老人里已复筛 3、待复筛 4、失联 2，<span class="hi">复筛完成率 33.3%</span>——需在 1 个月内电话二次提醒。</div></li>`;
+    $('#todoTbl').innerHTML=`<thead><tr><th>编号</th><th>场次</th><th>年龄</th><th>得分</th><th>分级</th><th>状态</th></tr></thead><tbody>${todo.map(r=>`<tr><td>#${String(r.id).padStart(2,'0')} · ${r.comm}</td><td>${r.sn}</td><td>${r.age}</td><td>${r.score}</td><td><span class="pill ${r.level==='临界'?'mid':'high'}">${r.level}</span></td><td style="color:${r.act==='失联'?'var(--muted)':'var(--amber)'}">${r.act}</td></tr>`).join('')}</tbody>`;
+  })();
+
+  /* ledger */
+  const HEAD=[
+    {k:'id',t:'编号',s:'A',num:false},{k:'sn',t:'场次',s:'B',num:false},{k:'date',t:'日期',s:'C',num:false},
+    {k:'comm',t:'社区',s:'D',num:false},{k:'age',t:'年龄',s:'E',num:true},{k:'gender',t:'性别',s:'F',num:false},
+    {k:'score',t:'初筛得分',s:'G',num:true},{k:'level',t:'分级',s:'H',num:false},{k:'act',t:'跟进 / 处置',s:'I',num:false}
+  ];
+  let sortKey='id', sortDir=1;
+  [...new Set(RECS.map(r=>r.sn))].forEach(s=>$('#fS').insertAdjacentHTML('beforeend',`<option value="${s}">${s}</option>`));
+  [...new Set(RECS.map(r=>r.comm))].forEach(c=>$('#fC').insertAdjacentHTML('beforeend',`<option value="${c}">${c}</option>`));
+  LEVELS.forEach(l=>$('#fL').insertAdjacentHTML('beforeend',`<option value="${l}">${l}</option>`));
+  function filtered(){
+    const s=$('#fS').value, c=$('#fC').value, l=$('#fL').value;
+    return RECS.filter(r=> (!s||r.sn===s)&&(!c||r.comm===c)&&(!l||r.level===l)).sort((a,b)=>{
+      const va = sortKey==='sn' ? parseInt(a.sn.replace(/\D/g,'')) : a[sortKey];
+      const vb = sortKey==='sn' ? parseInt(b.sn.replace(/\D/g,'')) : b[sortKey];
+      return typeof va==='string' ? va.localeCompare(vb)*sortDir : (va-vb)*sortDir;
+    });
+  }
+  function renderHead(){
+    $('#ledHead').innerHTML=HEAD.map(h=>`<th class="${h.num?'num':''} ${sortKey===h.k?'sorted':''}" data-k="${h.k}">${h.t} ${sortKey===h.k?(sortDir<0?'↓':'↑'):''}<i>${h.s}</i></th>`).join('');
+    $$('#ledHead th').forEach(th=>th.addEventListener('click',()=>{
+      const k=th.dataset.k; if(sortKey===k) sortDir=-sortDir; else { sortKey=k; sortDir=(['id','sn','date','comm','gender','level','act'].includes(k))?1:-1; }
+      renderTable();
+    }));
+  }
+  function renderTable(){
+    const rows=filtered(); renderHead();
+    $('#ledBody').innerHTML=rows.map(r=>`<tr>
+      <td class="num">#${String(r.id).padStart(2,'0')}</td><td>${r.sn}</td><td>${r.date}</td><td>${r.comm}</td>
+      <td class="num">${r.age}</td><td>${r.gender}</td><td class="num">${r.score}</td>
+      <td><span class="pill ${r.level==='正常'?'ok':r.level==='临界'?'mid':'high'}">${r.level}</span></td>
+      <td style="color:${r.act==='失联'?'var(--muted)':'var(--text-2)'}">${r.act}</td></tr>`).join('');
+    const sum=rows.reduce((o,r)=>({age:o.age+r.age, score:o.score+r.score}),{age:0,score:0});
+    $('#ledFoot').innerHTML=`<tr><td colspan="4">合计 · ${rows.length} 人</td><td class="num">均 ${rows.length?(sum.age/rows.length).toFixed(1):'—'}</td><td>—</td><td class="num">均 ${rows.length?(sum.score/rows.length).toFixed(2):'—'}</td><td colspan="2">正常 ${rows.filter(r=>r.level==='正常').length} · 临界 ${rows.filter(r=>r.level==='临界').length} · 需转介 ${rows.filter(r=>r.level==='需转介').length}</td></tr>`;
+    $('#cnt').textContent=`显示 ${rows.length} / ${RECS.length} 人`;
+  }
+  ['#fS','#fC','#fL'].forEach(s=>$(s).addEventListener('change',renderTable));
+  $('#resetBtn').addEventListener('click',()=>{ $('#fS').value=''; $('#fC').value=''; $('#fL').value=''; sortKey='id'; sortDir=1; renderTable(); });
+  renderTable();
+
+  /* analysis: age stack big */
+  (function(){
+    const W=620,H=300,pl=40,pr=20,pt=16,pb=40;
+    const bands=['60–64','65–69','70–74','75–79','80–84','85+'];
+    const bf=a=> a<65?'60–64': a<70?'65–69': a<75?'70–74': a<80?'75–79': a<85?'80–84':'85+';
+    const g=bands.map(b=>{ const rs=RECS.filter(r=>bf(r.age)===b); return {b,n:rs.length,ok:rs.filter(r=>r.level==='正常').length,mid:rs.filter(r=>r.level==='临界').length,hi:rs.filter(r=>r.level==='需转介').length}; });
+    const maxN=Math.max(...g.map(x=>x.n)); const n=g.length;
+    const x=i=>pl+(W-pl-pr)*((i+0.5)/n); const bw=(W-pl-pr)/n*0.5;
+    const y=v=>pt+(H-pt-pb)*(1-v/maxN);
+    let grid='';
+    for(let i=0;i<=4;i++){ const gy=pt+(H-pt-pb)*i/4; grid+=`<line x1="${pl}" y1="${gy}" x2="${W-pr}" y2="${gy}" stroke="#1F2731"/><text x="${pl-5}" y="${gy+3}" text-anchor="end" fill="#7E8A99" font-size="9.5" font-family="JetBrains Mono">${Math.round(maxN*(1-i/4))}</text>`; }
+    let bars='';
+    g.forEach((d,i)=>{
+      let cur=H-pb;
+      [['ok','#4FC08D'],['mid','#F2A03D'],['hi','#FF5A78']].forEach(([k,c])=>{
+        const v=d[k]; if(!v) return;
+        const h=(H-pt-pb)*v/maxN; cur-=h;
+        bars+=`<rect x="${(x(i)-bw/2).toFixed(1)}" y="${cur.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${c}" opacity=".85"><title>${d.b} · ${k==='ok'?'正常':k==='mid'?'临界':'需转介'} ${v} 人</title></rect>`;
+      });
+      bars+=`<text x="${x(i).toFixed(1)}" y="${H-pb+16}" text-anchor="middle" fill="#C3CCD8" font-size="10" font-family="JetBrains Mono">${d.b}</text>`;
+      bars+=`<text x="${x(i).toFixed(1)}" y="${H-pb+30}" text-anchor="middle" fill="#7E8A99" font-size="9.5">${d.n} 人${d.n?` · 关注 ${( (d.mid+d.hi)/d.n*100).toFixed(0)}%`:''}</text>`;
+    });
+    $('#ageStack').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" preserveAspectRatio="none" style="display:block">${grid}${bars}</svg>`;
+  })();
+
+  /* analysis: session table */
+  (function(){
+    const rows=SESS.map(s=>{
+      const sid=parseInt(String(s.no).replace(/\D/g,''),10);
+      const rs=RECS.filter(r=>r.session===sid);
+      return {no:s.no, date:s.date, comm:s.comm, n:rs.length, avg:rs.length?(rs.reduce((a,r)=>a+r.age,0)/rs.length).toFixed(1):'—', att:rs.filter(r=>r.level!=='正常').length};
+    });
+    $('#sessTbl').innerHTML=`<thead><tr><th>场次</th><th>日期</th><th>社区</th><th>人数</th><th>平均年龄</th><th>需关注</th><th>占比</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.no}</td><td>${r.date}</td><td>${r.comm}</td><td>${r.n}</td><td>${r.avg}</td><td>${r.att}</td><td>${(r.att/r.n*100).toFixed(1)}%</td></tr>`).join('')}</tbody>`;
+  })();
+
+  /* analysis: follow bars */
+  (function(){
+    const items=[
+      {n:'需转介 → 已对接', v:6, t:6, c:'#FF5A78'},
+      {n:'临界 → 已复筛', v:3, t:9, c:'#4FC08D'},
+      {n:'临界 → 待复筛', v:4, t:9, c:'#F2A03D'},
+      {n:'临界 → 失联', v:2, t:9, c:'#6B7889'}
+    ];
+    $('#followBars').innerHTML=items.map(x=>`<div class="rate-row"><span class="nm">${x.n}</span><div class="bar"><div style="width:${x.v/x.t*100}%;background:${x.c}"></div></div><span class="num">${x.v} / ${x.t} · ${(x.v/x.t*100).toFixed(0)}%</span></div>`).join('');
+  })();
+
+  /* copy */
+  $$('.copy-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    const txt=$('#'+btn.dataset.copy).innerText;
+    const done=()=>{const old=btn.textContent; btn.textContent='已复制'; setTimeout(()=>{btn.textContent=old;},1500);};
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done,done);
+    else { const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); }
+  }));
+})();
+</script>
+</body>
+</html>
